@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAKSHMI DIVYA THOTA - Portfolio</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Global Styles & Variables --- */
+        :root {
+            --primary-color: hwb(259 46% 4%);
+            --primary-hover: #8560e1;
+            --secondary-color: #f8f9fa;
+            --text-color: #333;
+            --heading-color: #1a1a1a;
+            --shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            background-color: #fff;
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 2rem;
+            overflow: hidden;
+        }
+
+        h1, h2, h3 {
+            font-weight: 600;
+            color: var(--heading-color);
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        /* --- Navigation Bar --- */
+        .navbar {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #eee;
+            z-index: 1000;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .navbar .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li a {
+            padding: 1rem;
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links li a:hover {
+            color: var(--primary-color);
+        }
+        
+        .menu-toggle {
+            display: none; /* Hidden on desktop */
+            flex-direction: column;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .menu-toggle span {
+            height: 3px;
+            width: 25px;
+            background: var(--heading-color);
+            margin-bottom: 5px;
+            border-radius: 5px;
+            transition: all 0.3s ease-in-out;
+        }
+        .menu-toggle span:last-child {
+            margin-bottom: 0;
+        }
+
+        /* --- Hero Section --- */
+        #hero {
+            background-color: var(--secondary-color);
+            padding-top: 70px; /* Account for fixed navbar */
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        #hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        #hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+            color: var(--light-text);
+        }
+        
+        .social-links {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .social-links a {
+            color: var(--heading-color);
+            transition: color 0.3s ease, transform 0.3s ease;
+            display: inline-block;
+        }
+        
+        .social-links a:hover {
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .social-links svg {
+            width: 30px;
+            height: 30px;
+        }
+
+        /* --- About Section --- */
+        #about .container {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+        
+        #about .about-content h2 {
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        #about img {
+            width: 450px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: var(--shadow);
+            border: 5px solid var(--primary-color);
+        }
+
+        /* --- Skills Section --- */
+        #skills {
+            background-color: var(--secondary-color);
+        }
+        
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .skill-item {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            font-weight: 600;
+            flex-basis: 120px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .skill-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        /* --- NEW: Certifications Section --- */
+        #certifications {
+            background-color: #fff;
+        }
+
+        .certifications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .cert-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            border: 1px solid #eee;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .cert-card h3 {
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+        
+        .cert-card p {
+            color: var(--light-text);
+            margin-bottom: 1.5rem;
+        }
+
+        .cert-link {
+            text-decoration: none;
+            color: var(--primary-hover);
+            font-weight: 600;
+        }
+        .cert-link:hover {
+            text-decoration: underline;
+        }
+
+        /* --- Projects Section --- */
+        #projects {
+            background-color: var(--secondary-color);
+        }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-content h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .project-content p {
+            margin-bottom: 1rem;
+        }
+
+        .project-links a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-right: 1rem;
+        }
+        .project-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- Projects Section --- */
+        #projects {
+            background-color: var(--secondary-color);
+        }
+        
+        /* UPDATED: This is the rule to replace */
+        .projects-grid {
+            display: grid;
+            gap: 1.5rem;
+            /* Default to 1 column on mobile */
+            grid-template-columns: 1fr; 
+        }
+        
+        /* 2 columns for tablets */
+        @media(min-width: 768px) {
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* 4 columns for wide desktops */
+        @media(min-width: 1200px) {
+            .projects-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* --- Contact Section --- */
+        #contact {
+            text-align: center;
+        }
+
+        #contact p {
+            max-width: 500px;
+            margin: 1rem auto 2rem auto;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--heading-color);
+            color: #fff;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        footer .social-links a {
+            color: #fff;
+        }
+        
+        footer .social-links a:hover {
+            color: #ccc;
+        }
+        
+        footer p {
+            margin-top: 1rem;
+        }
+        
+        /* --- Responsive Design --- */
+        @media(max-width: 768px) {
+            h1 { font-size: 2.8rem; }
+            h2.section-title { font-size: 1.8rem; }
+            
+            /* Mobile Navigation */
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                background-color: white;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .nav-links li {
+                text-align: center;
+                padding: 1rem 0;
+                border-bottom: 1px solid #f0f0f0;
+            }
+            .nav-links li:last-child {
+                border-bottom: none;
+            }
+            .menu-toggle {
+                display: flex;
+            }
+            
+            /* About Section */
+            #about .container {
+                flex-direction: column;
+                text-align: center;
+            }
+            #about .about-content h2 {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="#hero" class="logo">LAKSHMI DIVYA THOTA</a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="menu-toggle" id="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <section id="hero">
+        <div class="container">
+            <h1>Hello, I'm LAKSHMI DIVYA THOTA</h1>
+            <p>A passionate Python developer focused on creating elegant and effective solutions.</p>
+            <p>Welcome to my personal portfolio.</p>
+            
+            <a href="Lakshmi_Divya_Thota_Resume.pdf" class="btn" download>Download My Resume</a>
+            
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <img src="photo.jpg" alt="A photo of Lakshmi Divya Thota">
+            <div class="about-content">
+                <h2 class="section-title">About Me</h2>
+                <p>
+                    I am a dedicated and detail-oriented developer with a strong foundation in Python programming. My journey into technology started with a fascination for problem-solving, which led me to explore web development and data-driven applications. I thrive in collaborative environments and am always eager to learn new technologies and take on challenging projects. My goal is to leverage my skills to build meaningful products that make a difference.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">My Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-item">C</div>
+                <div class="skill-item">Python</div>
+                <div class="skill-item">Java</div>
+                <div class="skill-item">HTML5</div>
+                <div class="skill-item">CSS3</div>
+                <div class="skill-item">JavaScript</div>
+                <div class="skill-item">React</div>
+                <div class="skill-item">SQL</div>
+                <div class="skill-item">Git & GitHub</div>
+                <div class="skill-item">REST APIs</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certifications">
+        <div class="container">
+            <h2 class="section-title">My Certifications</h2>
+            <div class="certifications-grid">
+                
+                <div class="cert-card">
+                    <h3>Python Essentials : 1</h3>
+                    <p>Issued by: CISCO</p>
+                    <a href="Python_Essentials_1_certificate_lakshmidivyathota-gmail-com_6ae8caee-ff4c-4a26-b1f8-e30ea70584b7" class="cert-link" target="_blank">View Credential</a>
+                </div>
+
+                <div class="cert-card">
+                    <h3>Databases for Developers</h3>
+                    <p>Issued by: Oracle</p>
+                    <a href="oracle_sql.pdf" class="cert-link" target="_blank">View Credential</a>
+                </div>
+                
+                <div class="cert-card">
+                    <h3>Full Stack Development</h3>
+                    <p>Issued by: Infosys Springboard</p>
+                    <a href="infosys_full.pdf" class="cert-link" target="_blank">View Credential</a>
+                </div>
+
+                <div class="cert-card">
+                    <h3>Technology Job Stimulation</h3>
+                    <p>Issued by: Deloitte </p>
+                    <a href="deloitte_tech.pdf" class="cert-link" target="_blank">View Credential</a>
+                </div>
+
+                <div class="cert-card">
+                    <h3>AWS Cloud Parctitioner Essentials</h3>
+                    <p>Issued by: AWS </p>
+                    <a href="aws_cloud.pdf" class="cert-link" target="_blank">View Credential</a>
+                </div>
+
+
+                </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">My Projects</h2>
+            <div class="projects-grid">
+
+                <div class="project-card">
+                    <img src="https://placehold.co/600x400/3498db/ffffff?text=Weather+App" alt="Weather App Project Thumbnail">
+                    <div class="project-content">
+                        <h3>Web-Based Weather App</h3>
+                        <p>A responsive web application built with Flask that fetches and displays live weather data from the OpenWeatherMap API based on user input.</p>
+                        <div class="project-links">
+                            <a href="https://github.com/Divyathota312/Weather_app" target="_blank">View Code</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <img src="https://placehold.co/600x400/c4302b/ffffff?text=UTube+Clone" alt="YouTube Clone Project Thumbnail">
+                    <div class="project-content">
+                        <h3>YouTube Clone - UTube</h3>
+                        <p>A functional YouTube clone built with React.js. Features video search, a watch page, and dynamic data fetching from the YouTube Data API.</p>
+                        <div class="project-links">
+                            <a href="https://github.com/Divyathota312/Youtube_clone-UTube-" target="_blank">View Code</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <img src="https://placehold.co/600x400/f1c40f/000000?text=Python+Projects" alt="Python Mini-Projects Thumbnail">
+                    <div class="project-content">
+                        <h3>Python Mini-Projects</h3>
+                        <p>A collection of command-line applications including a BMI Calculator, To-Do List, Guessing Game, and more to demonstrate core Python skills.</p>
+                        <div class="project-links">
+                            <a href="https://github.com/Divyathota312/Python_Projects" target="_blank">View Code</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <img src="https://placehold.co/600x400/27ae60/ffffff?text=Community+Service" alt="Aquaculture Project Thumbnail">
+                    <div class="project-content">
+                        <h3>Aquaculture Biosecurity Initiative</h3>
+                        <p>A community project aimed at educating local aquaculture farmers in the Vijayawada region about biosecurity to prevent disease and improve yields.</p>
+                        <div class="project-links">
+                            <a href="https://github.com/Divyathota312/Community_service_project" target="_blank">View Code</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p>I'm currently open to new opportunities and collaborations. If you have a project in mind or just want to connect, feel free to reach out!</p>
+            <a href="mailto:lakshmidivyathota@gmail.com" class="btn">Email Me</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="https://github.com/Divyathota312" target="_blank" title="GitHub">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512" fill="currentColor"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3.3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.3-6.2-10.1-27.8 2.3-57.4 0 0 21.9-7.8 72.1 25.8 20.9-6.2 43.6-9.4 66.5-9.4 22.9 0 45.6 3.1 66.5 9.4 50.2-33.6 72.1-25.8 72.1-25.8 12.5 29.6 4.6 51.2 2.3 57.4 16 17.6 23.6 31.4 23.6 58.9 0 96.5-58.6 104.2-114.8 110.5 9.2 7.8 17.3 23.2 17.3 45.9 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3 .3 2.9 2.3 3.9 1.6 1 3.6 .7 4.3-.7 .7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7z"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/lakshmi-divya-thota-4667a52a6/" target="_blank" title="LinkedIn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg>
+                </a>
+            </div>
+            <p>&copy; 2025 LAKSHMI DIVYA THOTA. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    </script>
+
+</body>
+</html>
